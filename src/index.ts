@@ -17,17 +17,21 @@ app.event("member_joined_channel", async ({ event, say }) => {
 });
 
 app.message(/\bblob\b/i, async ({ message, say }) => {
-  console.log("MSG:", message.subtype, message.channel, process.env.CHANNEL_ID);
   if (message.subtype === undefined && message.channel === process.env.CHANNEL_ID) {
     const text = message.text ?? "";
     if (/\bblob\s+suck/i.test(text)) {
-      await say(":ban:");
+      await say({
+        text: ":ban:",
+        thread_ts: message.ts,
+      });
     } else {
-      await say(":marineblob:");
+      await say({
+        text: ":marineblob:",
+        thread_ts: message.ts,
+      });
     }
   }
 });
-
 
 (async () => {
   await app.start(process.env.PORT || 3000);
