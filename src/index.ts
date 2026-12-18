@@ -11,7 +11,7 @@ const app = new App({
 app.event("member_joined_channel", async ({ event, say }) => {
   if (event.channel === process.env.CHANNEL_ID) {
     await say(
-      `<@${event.user}> hiiiii welcome to blobscastle ,. introduce urself to sirblobthegreat ,. always say sir before sirblobs name`
+      `<@${event.user}>  forcefully or not, u belong to blobscastle now. intro urself to sirblobthegreat & always say sir before his name`
     );
   }
 });
