@@ -16,6 +16,17 @@ app.event("member_joined_channel", async ({ event, say }) => {
   }
 });
 
+app.message(/\bblob\b/i, async ({ message, say }) => {
+    if (message.subtype === undefined && message.channel === process.env.const.CHANNEL_ID) {
+        const text = message.text ?? "";
+        if(/\bblob\s+suck/i.test(text)) {
+            await say(":ban:");
+        } else {
+            await say(":marineblob:");
+        }
+    }
+});
+
 (async () => {
   await app.start(process.env.PORT || 3000);
   app.logger.info("Your Slack bot is running!");
